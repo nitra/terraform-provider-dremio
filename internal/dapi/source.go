@@ -2,6 +2,7 @@ package dapi
 
 import (
 	"errors"
+	"net/url"
 )
 
 type SourceMetadataPolicy struct {
@@ -35,7 +36,10 @@ type Source struct {
 
 func (c *Client) GetSource(id string) (*Source, error) {
 	response := new(Source)
-	err := c.getCatalogItem(id, response)
+	// Listing children contacts the backing store. A source can still be
+	// read by ID when that store is offline, including during import.
+	path := "/api/v3/catalog/" + url.PathEscape(id) + "?maxChildren=0"
+	err := c.request("GET", path, nil, response)
 	if err != nil {
 		return nil, err
 	}
