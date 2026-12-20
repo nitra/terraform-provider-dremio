@@ -59,3 +59,8 @@ replaces an existing/corrupt policy. Remove that configuration after acceptance.
 The provider does not create users/passwords/tokens or reset/bootstrap policy.
 Import the already-existing `rbac:admin` USER membership before managing it with
 `dremio_role_membership`. Normal RBAC resources require the initialized policy.
+
+Source reads request `maxChildren=0` on the catalog endpoint. Listing children
+can fail on an offline source even when the source definition is readable.
+Only GetSource uses this option. Source updates still require the existing
+metadata impact check. The regression tests run in the root Go module.

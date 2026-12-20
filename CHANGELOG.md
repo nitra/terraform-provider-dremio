@@ -49,6 +49,8 @@ All notable changes to this fork are documented here. Format loosely follows
   32-bit). Already published versions keep all their archives.
 
 ### Fixed
+- Read source metadata with `maxChildren=0` so import and refresh can succeed
+  when listing datasets fails because the backing store is offline.
 - `dremio_user` now reads `initial_password_wo` from resource configuration
   during create. OpenTofu removes write-only values from the plan by design;
   reading it from the plan previously rejected valid password input.
